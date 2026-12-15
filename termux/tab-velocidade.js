@@ -3,12 +3,14 @@
 // Uso:  node ~/tab-velocidade.js            (mede e reordena)
 //       node ~/tab-velocidade.js --so-medir (só mostra os tempos)
 //       node ~/tab-velocidade.js --desfazer (volta à ordem anterior)
+//       node ~/tab-velocidade.js --combo Tab-Rapida   (mede outro combo)
 const fs = require("fs"), path = require("path"), os = require("os"), { execSync } = require("child_process");
 
-const COMBO = process.env.TAB_MODELO || "Engenheiro-IA";
+const iC = process.argv.indexOf("--combo");
+const COMBO = iC > 0 ? process.argv[iC + 1] : (process.env.TAB_MODELO || "Engenheiro-IA");
 const ROUTER = (process.env.TAB_ROUTER || "http://127.0.0.1:20128").replace(/\/$/, "");
 const LIMITE = 45000; // ms por modelo
-const BACKUP = path.join(os.homedir(), "tab-ia", "combo-antes-velocidade.json");
+const BACKUP = path.join(os.homedir(), "tab-ia", COMBO === "Engenheiro-IA" ? "combo-antes-velocidade.json" : `combo-antes-velocidade-${COMBO}.json`);
 
 function apiDo9router() {
   const raiz = execSync("npm root -g").toString().trim();
